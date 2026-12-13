@@ -7,6 +7,12 @@ description: How to set up and configure Umami analytics for this Docusaurus sit
 
 > [Back to Documentation Intro Contents](../DocumentationIntro.md)
 
+:::note Analytics provider switch (December 2026)
+
+The site now uses **Cloudflare Web Analytics** by default (`plugins/cloudflare-web-analytics.js`, beacon token in the `CF_BEACON_TOKEN` environment variable). The Umami plugin is kept: set `ANALYTICS_PROVIDER` to `umami` (or `both`) in Netlify and redeploy to bring the Umami tracker back. A missing or unknown value counts as `cloudflare`, and `none` turns both off.
+
+:::
+
 This site uses [Umami](https://umami.is) for privacy-friendly analytics. The tracker is injected only in **production** builds so development traffic is not counted.
 
 ## Prerequisites
