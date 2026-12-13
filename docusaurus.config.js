@@ -71,6 +71,14 @@ const config = {
         // dataDoNotTrack: true, // optional: respect Do Not Track
       },
     ],
+    // Cloudflare Web Analytics: on when ANALYTICS_PROVIDER is cloudflare (default) or both. Umami above is on for umami or both.
+    [
+      require.resolve('./plugins/cloudflare-web-analytics.js'),
+      {
+        // Public beacon token from Cloudflare > Web Analytics > Manage site; or set env CF_BEACON_TOKEN at build time
+        token: process.env.CF_BEACON_TOKEN || undefined,
+      },
+    ],
     [
       '@docusaurus/plugin-pwa',
       {
